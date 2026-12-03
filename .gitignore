@@ -1,0 +1,9 @@
+﻿.venv/
+__pycache__/
+*.py[cod]
+.vscode/
+*.log
+car_price_pipeline.joblib
+app_metadata.joblib
+submission.csv
+eda_*.png

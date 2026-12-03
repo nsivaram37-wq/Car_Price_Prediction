@@ -1,0 +1,55 @@
+================================================================================
+INDIAN PRE-OWNED CAR PRICE PREDICTION - VS CODE & GIT COMMAND REFERENCE
+================================================================================
+
+1. CREATE & ACTIVATE VIRTUAL ENVIRONMENT (WINDOWS POWERSHELL)
+--------------------------------------------------------------------------------
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# Note: If PowerShell blocks script activation, run this once and retry above:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+
+2. INSTALL REQUIRED PYTHON LIBRARIES INTO .VENV
+--------------------------------------------------------------------------------
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install "numpy<2.3" pandas scikit-learn xgboost lightgbm matplotlib seaborn joblib streamlit
+
+
+3. RUN COMPONENT 1A: EDA, MODEL TRAINING, TUNING & EXPORT
+--------------------------------------------------------------------------------
+.\.venv\Scripts\python.exe train_pipeline.py
+
+# Expected output files generated:
+#   - car_price_pipeline.joblib
+#   - app_metadata.joblib
+#   - submission.csv
+#   - eda_price_distributions.png
+#   - eda_correlation_heatmap.png
+
+
+4. RUN COMPONENT 1B: LAUNCH STREAMLIT WEB APPLICATION
+--------------------------------------------------------------------------------
+.\.venv\Scripts\python.exe -m streamlit run app.py
+
+# Opens in browser at: http://localhost:8501
+# Press Ctrl + C in the VS Code terminal to stop the server.
+
+
+5. INITIALIZE GIT & PUSH TO GITHUB (Car_Price_Prediction)
+--------------------------------------------------------------------------------
+git init
+git status
+git add .
+git commit -m "Initial commit: Indian pre-owned car price prediction pipeline and Streamlit app"
+git branch -M main
+git remote add origin https://github.com/nsivaram37-wq/Car_Price_Prediction.git
+git push -u origin main
+
+
+6. PUSH SUBSEQUENT CODE UPDATES TO GITHUB
+--------------------------------------------------------------------------------
+git add .
+git commit -m "Update project files and documentation"
+git push
